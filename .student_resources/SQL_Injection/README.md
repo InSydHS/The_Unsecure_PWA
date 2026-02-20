@@ -8,9 +8,11 @@ A SQL injection attack consists of inserting or "injecting" SQL code via the inp
 
 1. In any form, try known SQL injections.
 
+   - 105' or '1' = '1
    - `105 OR 1=1`
    - `" OR ""="`
    - `105; DROP TABLE users`
+
 
 ```SQL
 --You need to force:
