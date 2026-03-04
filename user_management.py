@@ -22,7 +22,9 @@ def retrieveUsers(username, password):
         con.close()
         return False
     else:
-        cur.execute(f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'")
+        #cur.execute(f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'")
+        #print(f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'")
+        cur.execute('SELECT * FROM users WHERE username == ? AND password == ?', (username, password))
         # Plain text log of visitor count as requested by Unsecure PWA management
         with open("visitor_log.txt", "r") as file:
             number = int(file.read().strip())
